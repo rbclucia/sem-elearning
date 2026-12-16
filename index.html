@@ -193,12 +193,12 @@ sup.ref{color:var(--beam);font-size:11px;font-weight:600;margin-left:1px}
         <div><b>5 activities</b>label, sort, simulate, prepare</div>
         <div><b>13 questions</b>scored final quiz</div>
       </div>
-      <button class="cta" data-go="signals">Start with module 2</button>
+      <button class="cta" id="startbtn">Start learning ↓</button>
     </div>
     <div id="herocol"></div>
   </div></div>
   <div class="band"><div class="wrap">
-    <h2>By the end you can…</h2>
+    <h2 id="goalsh">By the end you can…</h2>
     <div class="take">
       <div><b>Explain the principle</b>Describe which electrons leave the sample and what each tells you.</div>
       <div><b>Name every part</b>Trace the beam from the hot cathode to the sample and name each component's job.</div>
@@ -587,6 +587,7 @@ function colSVG(markers){
   ${mk}</svg>`;
 }
 $('#herocol').innerHTML=colSVG(false);
+$('#startbtn').onclick=()=>{const h=$('#goalsh');window.scrollTo({top:h.getBoundingClientRect().top+scrollY-120,behavior:RM?'auto':'smooth'})};
 
 /* ---------- module 1 question ---------- */
 ask($('#q-intro'),{q:'Quick check: which electrons does an SEM use to form its image?',o:['Electrons transmitted through a thin sample','Electrons emitted or reflected by the sample surface','Photons emitted by the sample','Ions sputtered from the surface'],a:1,
