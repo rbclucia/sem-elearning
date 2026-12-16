@@ -525,7 +525,7 @@ sup.ref{color:var(--beam);font-size:11px;font-weight:600;margin-left:1px}
 <section class="mod" id="sum" data-t="Summary">
   <div class="band"><div class="wrap">
     <h2>SEM in one page</h2>
-    <div class="story"><span class="av">Notes</span><p>Your SEM Understanding Student Licence is almost in your pocket. This is the page to keep for the exam.</p></div>
+    <div class="story"><span class="av">Notes</span><p>Your SEM Understanding Student Licence is almost in your pocket.</p></div>
     <div class="take">
       <div><b>Principle</b>A focused electron beam is rastered over the surface in high vacuum; emitted electrons are detected pixel by pixel.</div>
       <div><b>SE</b>Under 50 eV, from the top few nm. Topography; edges bright. Everhart–Thornley: Faraday cage (+), scintillator, light guide, photomultiplier.</div>
@@ -609,7 +609,7 @@ function drawNav(){
   const cur=location.hash.slice(1)||'intro';
   $('#nav').innerHTML=MODS.map((m,i)=>`<a href="#${m}" ${m===cur?'aria-current="page"':''}>${i+1}. ${document.getElementById(m).dataset.t}${S.done[m]?'<span class="d">✓</span>':''}</a>`).join('');
   const L=MODS.filter(m=>m!=='end'),n=L.filter(m=>S.done[m]).length;
-  $('#pbar').style.width=(n/L.length*100)+'%';$('#ptxt').textContent='Success in '+n+' of '+L.length+' sections';$('#pts').textContent='★ '+points()+'/20 points';
+  $('#pbar').style.width=(n/L.length*100)+'%';$('#ptxt').textContent='Completed '+n+' of '+L.length+' sections';$('#pts').textContent='★ '+points()+'/20 points';
 }
 function route(){
   let cur=location.hash.slice(1);if(!MODS.includes(cur))cur='intro';
@@ -1210,7 +1210,7 @@ function drawEnd(){
   const L=MODS.filter(m=>m!=='end'),n=L.filter(m=>S.done[m]).length,p=points(),sec=PTS.filter(m=>S.done[m]).length;
   $('#endscore').textContent=p+'/20';
   $('#endrank').textContent=p>=18?'Awarded with distinction':p>=14?'Awarded':p>=8?'Provisional':'Not yet awarded';
-  $('#endq').innerHTML=`${sec}/7 points from completed sections + ${S.best||0}/${QZ.length} from the final assessment${S.best==null?' (not taken yet)':''}.<br>Success in ${n} of ${L.length} sections.`;
+  $('#endq').innerHTML=`${sec}/7 points from completed sections + ${S.best||0}/${QZ.length} from the final assessment${S.best==null?' (not taken yet)':''}.<br>Completed ${n} of ${L.length} sections.`;
   $('#endstat').innerHTML=L.map((m,i)=>`<div class="note"><b>${i+1}. ${document.getElementById(m).dataset.t}</b><br>${S.done[m]?'<span style="color:var(--ok)">✓ Completed</span>':`<a href="#${m}">Not completed yet</a>`}</div>`).join('');
 }
 $('#restart').onclick=()=>{try{localStorage.removeItem('sem-el-v1')}catch(e){}location.hash='intro';location.reload()};
