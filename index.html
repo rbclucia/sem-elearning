@@ -229,6 +229,11 @@ sup.ref{color:var(--beam);font-size:11px;font-weight:600;margin-left:1px}
 .licence{max-width:560px;margin:18px auto;background:var(--band);color:var(--bandink);border-radius:18px;padding:22px;border:3px solid #ffd28a;text-align:center}
 .licence .score{color:#ffd28a;margin:4px 0}
 .licence .rank{font-family:"Space Grotesk";font-size:24px;font-weight:700}
+sup.ref{color:inherit!important;font-weight:400!important;opacity:.75}
+abbr.g{text-decoration:underline dotted;text-underline-offset:3px;cursor:help;position:relative}
+abbr.g:hover::after,abbr.g:focus::after{content:attr(data-g);position:absolute;left:50%;bottom:130%;transform:translateX(-50%);background:#15181c;color:#fff;padding:6px 10px;border-radius:8px;font:400 13px/1.35 Inter,sans-serif;width:max-content;max-width:240px;z-index:40;text-transform:none;letter-spacing:0;box-shadow:0 4px 14px #0005}
+.slot[data-tip]{position:relative}
+.slot[data-tip]:hover::after,.slot[data-tip]:focus::after{content:attr(data-tip);position:absolute;right:0;top:100%;margin-top:6px;background:#15181c;color:#fff;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.4;width:min(360px,90vw);z-index:40;box-shadow:0 6px 18px #0006;text-align:left;font-weight:400}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @keyframes scan{0%,100%{transform:rotate(-3.2deg)}50%{transform:rotate(3.2deg)}}
 .raster{transform-origin:210px 268px;animation:scan 2.4s ease-in-out infinite}
@@ -257,7 +262,7 @@ sup.ref{color:var(--beam);font-size:11px;font-weight:600;margin-left:1px}
       <div class="story"><span class="av">Story</span><p>It is your first day as a research intern. Your supervisor wants SEM images of the group's samples by tonight, but first you need your <b>SEM Understanding Student Licence</b>. Each section you complete earns 1 point, and each correct answer in the final assessment earns 1 more: <b>20 points</b> in total.</p></div>
       <div class="goals">
         <div><b>10 sections</b>about 25–30 minutes</div>
-        <div><b>6 activities</b>label, order, simulate, fix, prepare, catch</div>
+        <div><b>5 activities</b>label, simulate, fix, prepare, catch</div>
         <div><b>13 questions</b>scored final assessment</div>
       </div>
       <button class="cta" id="startbtn">Start learning ↓</button>
@@ -288,7 +293,7 @@ sup.ref{color:var(--beam);font-size:11px;font-weight:600;margin-left:1px}
       <tr><td>Sample needs</td><td data-l="Light microscope">Can be wet or alive, e.g. cells in culture liquid<sup class="ref">[13]</sup></td><td data-l="SEM">Vacuum-stable, (made) conductive</td><td data-l="TEM">Very thin, vacuum-stable</td></tr>
       </tbody></table></div>
     <p class="small">History: the first commercial SEM, the Cambridge "Stereoscan", went on sale in 1965<sup class="ref">[2]</sup>.</p>
-    <div id="q-intro"></div>
+    <div class="tryblock"><span class="tag">Your turn</span><div id="q-intro"></div></div>
   </div></div>
 </section>
 
@@ -312,7 +317,7 @@ sup.ref{color:var(--beam);font-size:11px;font-weight:600;margin-left:1px}
       <figure class="fig"><img src="data:image/jpeg;base64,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" alt="Diagram: the beam hitting a raised edge lets more secondary electrons escape than on a flat area"><figcaption>Edge effect: where the surface slopes or has an edge, more of the interaction volume lies near a surface, so more secondary electrons escape and the edge looks bright. Figure: <sup class="ref">[1]</sup></figcaption></figure>
       <div class="tip"><b>Why a vacuum?</b> Air molecules scatter electrons, so both the beam and the signal electrons would be lost before reaching the sample or the detector. In a conventional SEM the whole column and chamber are kept at high vacuum. Special environmental SEMs (ESEM) work with 0.1–6.7 kPa of gas or water vapour in the chamber so that wet samples can be imaged<sup class="ref">[2]</sup>.</div>
     </div>
-    <div id="q-signals"></div>
+    <div class="tryblock"><span class="tag">Your turn</span><div id="q-signals"><p class="small" id="sigwait" style="margin:12px 0 0">Tap all five signals above to unlock the two questions.</p></div></div>
   </div></div>
 </section>
 
@@ -320,7 +325,7 @@ sup.ref{color:var(--beam);font-size:11px;font-weight:600;margin-left:1px}
 <section class="mod" id="build" data-t="Build the microscope">
   <div class="band"><div class="wrap">
     <h2>Name the parts of the SEM</h2>
-    <div class="story"><span class="av">Log 2</span><p>The column is open for maintenance. Ride along with one electron from the gun to the sample, then help the engineer put the column back together.</p></div>
+    <div class="story"><span class="av">Log 2</span><p>The column is open for maintenance. Ride along with one electron from the gun to the sample, then help the engineer label the column again.</p></div>
     <h3>Ride along with one electron</h3>
     <p>Tap <b>Next stop</b> to follow the beam down the column. The glowing ring shows where you are.</p>
     <div class="grid2 journey">
@@ -330,7 +335,7 @@ sup.ref{color:var(--beam);font-size:11px;font-weight:600;margin-left:1px}
     </div>
     <div class="tryblock"><span class="tag">Your turn</span>
     <h3>Try it: label the column</h3>
-    <p>Select a part name, then select the numbered slot it belongs to. When everything is placed, press Check. After checking, tap any slot to read what that part does.</p>
+    <p>Select a part name, then select the numbered slot it belongs to. When everything is placed, press Check. After checking, hover over a green slot to see what that part does.</p>
     <div class="lab">
       <div id="colwrap"></div>
       <div>
@@ -343,11 +348,6 @@ sup.ref{color:var(--beam);font-size:11px;font-weight:600;margin-left:1px}
         <div class="msg" id="labmsg" style="margin-top:12px">Pick a name to begin.</div>
       </div>
     </div>
-    <h3>Try it: follow the beam</h3>
-    <p>Put the components in the order the electrons pass through them, from top to bottom.</p>
-    <div class="order" id="order"></div>
-    <button class="btn pri" id="ordchk">Check order</button>
-    <div class="msg" id="ordmsg" style="margin-top:10px">Use the arrows to move items up and down.</div>
     </div>
   </div></div>
 </section>
@@ -518,7 +518,7 @@ sup.ref{color:var(--beam);font-size:11px;font-weight:600;margin-left:1px}
 
 <!-- 8 QUIZ -->
 <section class="mod" id="quiz" data-t="Final assessment">
-  <div class="band"><div class="wrap" id="quizbox"></div></div>
+  <div class="band"><div class="wrap"><div class="tryblock"><span class="tag">Your turn</span><div id="quizbox"></div></div></div></div>
 </section>
 
 <!-- 9 SUMMARY -->
@@ -631,14 +631,15 @@ $('#next').onclick=()=>go(MODS.indexOf(location.hash.slice(1)||'intro')+1);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go});
 
 /* ---------- shared question widget ---------- */
-function ask(box,q,done){
+function ask(box,q,done,retry=true){
   const el=document.createElement('div');el.className='q';
-  const ord=q.o.map((o,i)=>i);
-  el.innerHTML=`<h4>${q.q}</h4><div class="opts">${ord.map(i=>`<button data-i="${i}">${q.o[i]}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+  el.innerHTML=`<h4>${q.q}</h4><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
   box.appendChild(el);
   el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
-    if(el.dataset.ans)return;el.dataset.ans=1;
+    if(el.dataset.ans||b.classList.contains('no'))return;
     const i=+b.dataset.i,ok=i===q.a;
+    if(!ok&&retry){b.classList.add('no');tone(false);el.querySelector('.fb').innerHTML='<b class="no">Not quite.</b> Look back at the explanation above and try again.';return}
+    el.dataset.ans=1;
     b.classList.add(ok?'ok':'no');el.querySelector(`[data-i="${q.a}"]`).classList.add('ok');
     el.querySelector('.fb').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'Correct.':'Not quite.'}</b> ${q.e}`;
     tone(ok);done&&done(ok);
@@ -755,7 +756,7 @@ $$('#sigbtns button').forEach(b=>b.onclick=()=>showSig(b.dataset.k));
 $('#sigcard').innerHTML='<h4>Tap a signal</h4><p style="margin:0">Each one escapes from a different depth and carries different information.</p>';
 drawIvol(null);
 let sigQ=false;
-function unlockSig(){if(sigQ)return;sigQ=true;
+function unlockSig(){if(sigQ)return;sigQ=true;const w=$('#sigwait');if(w)w.remove();
   const b=$('#q-signals');let n=0;
   const fin=()=>{if(++n===2)markDone('signals')};
   ask(b,{q:'Why do the edges of a raised particle look brighter in a secondary-electron image?',o:['Edges usually contain heavier elements than flat areas','More secondary electrons can escape near edges and slopes','The beam is focused more sharply on the edges','Edges conduct the charge away better than flat areas'],a:1,e:'Secondary electrons come only from the top few nm. At an edge or slope more of the interaction volume lies close to a surface, so more of them escape and the edge looks bright.'},fin);
@@ -771,7 +772,10 @@ const JFIG={cond:['data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQ
 let jI=0;const jSeen=new Set();
 function drawJ(){
   const p=PARTS[jI];jSeen.add(jI);
-  const ring=`<circle cx="${p.t[0]}" cy="${p.t[1]}" r="14" fill="none" stroke="#ffd28a" stroke-width="3" class="${RM?'':'ping'}"/><circle cx="${p.t[0]}" cy="${p.t[1]}" r="6" fill="#ffd28a"/>`;
+  const lx=Math.max(120,Math.min(300,p.m[0])),ly=p.m[1]<40?p.m[1]+40:p.m[1]-22;
+  const ring=`<circle cx="${p.t[0]}" cy="${p.t[1]}" r="20" fill="#ffd28a" opacity=".25"/><circle cx="${p.t[0]}" cy="${p.t[1]}" r="18" fill="none" stroke="#ffd28a" stroke-width="4" class="${RM?'':'ping'}"/><circle cx="${p.t[0]}" cy="${p.t[1]}" r="7" fill="#ffd28a"/>
+   <line x1="${p.t[0]}" y1="${p.t[1]}" x2="${lx}" y2="${ly+6}" stroke="#ffd28a" stroke-width="2.5" stroke-dasharray="5 4"/>
+   <text x="${lx}" y="${ly}" text-anchor="middle" font-family="Space Grotesk,Inter" font-size="17" font-weight="700" fill="#ffd28a" stroke="#15181c" stroke-width="5" paint-order="stroke">${p.n.replace(/ \(.*\)/,'')}</text>`;
   $('#jcol').innerHTML=colSVG(false,'j',ring);
   const f=JFIG[p.k];
   $('#jcard').innerHTML=`<span class="small">Stop ${jI+1} of ${PARTS.length}</span><h4>${p.n}</h4><p style="margin:0">${p.d}</p>${f?`<figure class="fig"><img src="${f[0]}" alt="${f[1]}"><figcaption>${f[2]}</figcaption></figure>`:''}${jSeen.size===PARTS.length?'<p class="small" style="margin:10px 0 0;color:var(--ok)"><b>Journey complete.</b> Now rebuild the column below.</p>':''}`;
@@ -788,7 +792,8 @@ function drawLab(){
   const used=new Set(Object.values(place));
   $('#chips').innerHTML=chipOrder.filter(k=>!used.has(k)).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${pick===k}">${PARTS.find(p=>p.k===k).n}</button>`).join('')||'<span class="small">All names placed.</span>';
   $('#slots').innerHTML=PARTS.map((p,i)=>{const v=place[i];const cls=checked&&v?(v===p.k?'ok':'no'):'';
-    return `<button class="slot ${cls}" data-i="${i}"><span class="n">${i+1}</span><span class="t ${v?'f':''}">${v?PARTS.find(x=>x.k===v).n:'Empty: select a name, then tap here'}</span></button>`}).join('');
+    const tip=cls==='ok'?` data-tip="${PARTS[i].d.replace(/<sup[^>]*>.*?<\/sup>/g,'').replace(/<[^>]+>/g,'')}"`:'';
+    return `<button class="slot ${cls}" data-i="${i}"${tip}><span class="n">${i+1}</span><span class="t ${v?'f':''}">${v?PARTS.find(x=>x.k===v).n:'Empty: select a name, then tap here'}</span></button>`}).join('');
   $$('#chips .chip').forEach(c=>c.onclick=()=>{pick=pick===c.dataset.k?null:c.dataset.k;drawLab()});
   $$('#slots .slot').forEach(s=>s.onclick=()=>{
     const i=+s.dataset.i;
@@ -800,23 +805,13 @@ function drawLab(){
 $('#labchk').onclick=()=>{
   const n=PARTS.filter((p,i)=>place[i]===p.k).length;checked=true;
   Object.keys(place).forEach(i=>{if(place[i]!==PARTS[i].k)delete place[i]});
-  if(n===PARTS.length){$('#labmsg').className='msg good';$('#labmsg').innerHTML='<b>All 10 correct.</b> Tap any slot to read what that part does.';tone(true);S.lab=1;save();if(S.ord)markDone('build')}
-  else{$('#labmsg').className='msg warn';$('#labmsg').innerHTML=`<b>${n} of 10 correct.</b> The wrong names went back to the list. Correct slots are green: tap them to read what they do.`;tone(false)}
+  if(n===PARTS.length){$('#labmsg').className='msg good';$('#labmsg').innerHTML='<b>All 10 correct.</b> Hover over (or tap) any slot to see what that part does.';tone(true);S.lab=1;save();markDone('build')}
+  else{$('#labmsg').className='msg warn';$('#labmsg').innerHTML=`<b>${n} of 10 correct.</b> The wrong names went back to the list. Correct slots are green: hover over (or tap) them to see what they do.`;tone(false)}
   drawLab();
 };
 $('#labrst').onclick=()=>{place={};pick=null;checked=false;chipOrder=shuf(chipOrder);$('#labmsg').className='msg';$('#labmsg').textContent='Pick a name to begin.';drawLab()};
 drawLab();
-const ORD=['Hot cathode','Wehnelt cylinder','Anode','Condenser lens','Scan coils','Objective lens','Sample'];
-let ord=shuf(ORD);
-function drawOrd(res){
-  $('#order').innerHTML=ord.map((o,i)=>`<div class="${res?(o===ORD[i]?'ok':'no'):''}"><span>${i+1}. ${o}</span><button data-i="${i}" data-d="-1" aria-label="Move ${o} up">↑</button><button data-i="${i}" data-d="1" aria-label="Move ${o} down">↓</button></div>`).join('');
-  $$('#order button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+ +b.dataset.d;if(j<0||j>=ord.length)return;[ord[i],ord[j]]=[ord[j],ord[i]];drawOrd()});
-}
-drawOrd();
-$('#ordchk').onclick=()=>{const ok=ord.every((o,i)=>o===ORD[i]);drawOrd(true);tone(ok);
-  $('#ordmsg').className='msg '+(ok?'good':'warn');
-  $('#ordmsg').innerHTML=ok?'<b>Right.</b> Source, focusing, acceleration, beam current, scanning, final focus, sample.':'<b>Not yet.</b> Red items are in the wrong place. Hint: the gun (cathode, Wehnelt, anode) comes first, the objective lens is the last lens before the sample.';
-  if(ok){S.ord=1;save();if(S.lab)markDone('build')}};
+
 
 /* ---------- module 4 detector tabs ---------- */
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#tab-se').hidden=b.dataset.t!=='se';$('#tab-bse').hidden=b.dataset.t!=='bse'});
@@ -913,11 +908,11 @@ function drawPair(){
   paint($('#pa'),render({...o,det:'se'},220),220,o);
   paint($('#pb'),render({...o,det:'bse'},220),220,o);
 }
-{let n=0;const fin=()=>{if(++n===2)markDone('detect')};
+{let n=0;const fin=()=>{if(++n===3)markDone('detect')};
  ask($('#q-detect'),{q:'Which image was recorded with the backscattered-electron detector?',o:['Image A','Image B'],a:1,e:'In B the platinum particles are uniformly bright and the aluminium is dark: that is composition contrast from BSE. In A the particles have bright rims and the surface texture is visible: topographic contrast from secondary electrons.'},fin);
- ask($('#q-detect'),{q:'Why are the platinum particles so uniformly bright in image B?',o:['They stick out of the surface and face the detector','Platinum is not conductive, so the particles charge up','Platinum is heavy, so it backscatters more electrons','Platinum emits light when the beam hits the particles'],a:2,e:'Platinum (Z = 78) backscatters far more electrons than aluminium (Z = 13). The same applies to iron particles on carbon.'},fin)}
+ ask($('#q-detect'),{q:'Why are the platinum particles so uniformly bright in image B?',o:['They stick out of the surface and face the detector','Platinum is not conductive, so the particles charge up','Platinum is heavy, so it backscatters more electrons','Platinum emits light when the beam hits the particles'],a:2,e:'Platinum (Z = 78) backscatters far more electrons than aluminium (Z = 13). The same applies to iron particles on carbon.'},fin)
 
-ask($('#q-real'),{q:'In the iron-on-carbon example, which feature is composition contrast, the kind a BSE detector gives?',o:['Bright rims along the edges of the carbon flakes','A strong three-dimensional look of the whole surface','Darker areas on slopes that face away from the detector','A particle that is much brighter than everything around it'],a:3,e:'Iron (Z = 26) is much heavier than carbon (Z = 6) and backscatters more electrons, so an iron particle lights up. Bright edges, a three-dimensional look and darker slopes facing away from the detector are topographic contrast from secondary electrons.'});
+ask($('#q-real'),{q:'In the iron-on-carbon example, which feature is composition contrast, the kind a BSE detector gives?',o:['Bright rims along the edges of the carbon flakes','A strong three-dimensional look of the whole surface','Darker areas on slopes that face away from the detector','A particle that is much brighter than everything around it'],a:3,e:'Iron (Z = 26) is much heavier than carbon (Z = 6) and backscatters more electrons, so an iron particle lights up. Bright edges, a three-dimensional look and darker slopes facing away from the detector are topographic contrast from secondary electrons.'},fin);}
 
 /* ---------- module 5 simulator ---------- */
 const scr=$('#scr'),NS=300;
@@ -1046,7 +1041,7 @@ function drawFix(){
   ask(box,{q:'1. What went wrong?',o:CAUSES,a:c.c,e:c.ec},fin);
   ask(box,{q:'2. How do you fix it?',o:FIXES,a:c.f,e:c.ef},fin);
 }
-function simCheck(){if(MIS.filter(m=>S.mis[m.k]).length>=6&&FIXC.every((c,i)=>S.fix[i]))markDone('sim')}
+function simCheck(){if(MIS.every(m=>S.mis[m.k])&&FIXC.every((c,i)=>S.fix[i]))markDone('sim')}
 drawFix();
 /* ---------- module 6 prep cards ---------- */
 const DK=$$('#deck>.note');let dI=0;const dSeen=new Set();
@@ -1091,7 +1086,7 @@ $('#prepchk').onclick=()=>{
   const s=SCN[sc],pk=[...sel];
   const good=s.sol.some(sol=>sol.every(k=>sel.has(k))&&pk.every(k=>sol.includes(k)||s.ok.includes(k)))&&!(pk.length===0&&!s.sol.some(x=>x.length===0));
   const m=$('#prepmsg');
-  if(good){m.className='msg good';m.innerHTML=`<b>Good preparation.</b> ${s.e}`;tone(true);S.prep[sc]=1;save();if(Object.keys(S.prep).length>=4)markDone('prep');drawPrep();
+  if(good){m.className='msg good';m.innerHTML=`<b>Good preparation.</b> ${s.e}`;tone(true);S.prep[sc]=1;save();if(Object.keys(S.prep).length>=SCN.length)markDone('prep');drawPrep();
     $('#prepmsg').className='msg good';$('#prepmsg').innerHTML=`<b>Good preparation.</b> ${s.e}`+(sc<SCN.length-1?' Pick the next case above.':'')}
   else{const best=s.sol.reduce((a,b)=>b.filter(k=>sel.has(k)).length/b.length>a.filter(k=>sel.has(k)).length/(a.length||1)?b:a);
     const miss=best.filter(k=>!sel.has(k)),bad=pk.filter(k=>!best.includes(k)&&!s.ok.includes(k));
@@ -1200,7 +1195,7 @@ function drawQuiz(){
   box.innerHTML=`<div class="qhead"><h2 style="margin:0">Final assessment</h2><span class="small">Question ${qi+1} of ${QZ.length} · 1 point per correct answer${S.best?` · best ${S.best}/${QZ.length}`:''}</span></div>
    <div class="dots">${QZ.map((q,i)=>`<i class="${i<qi?(qres[i]?'ok':'no'):i===qi?'cur':''}"></i>`).join('')}</div><div id="qslot"></div>
    <div class="qnav"><button class="btn go" id="qnext" disabled>${qi===QZ.length-1?'See my score':'Next question →'}</button></div>`;
-  ask($('#qslot'),QZ[qi],ok=>{qres[qi]=ok;$('#qnext').disabled=false;$$('.dots i')[qi].className=ok?'ok':'no'});
+  ask($('#qslot'),QZ[qi],ok=>{qres[qi]=ok;$('#qnext').disabled=false;$$('.dots i')[qi].className=ok?'ok':'no'},false);
   $('#qnext').onclick=()=>{qi++;drawQuiz()};
 }
 drawQuiz();
@@ -1222,6 +1217,20 @@ const OPEN=[
  ['Explain the difference between secondary and backscattered electrons and what each is used for.','SEs: low energy (under 50 eV), knocked out of sample atoms, escape only from a few nm: topographic contrast, edges bright; detected with an Everhart–Thornley detector. BSEs: high energy, beam electrons that bounce back out of the sample, from deeper in the interaction volume: their number increases with atomic number, so they give composition contrast.']
 ];
 $('#openq').innerHTML=OPEN.map(o=>`<details><summary>${o[0]}</summary>${o[1]}</details>`).join('');
+
+/* ---------- glossary tooltips ---------- */
+const GL={SEM:'Scanning electron microscope / microscopy',TEM:'Transmission electron microscope / microscopy',ESEM:'Environmental scanning electron microscope',SE:'Secondary electrons',SEs:'Secondary electrons',BSE:'Backscattered electrons',BSEs:'Backscattered electrons',EDX:'Energy-dispersive X-ray spectroscopy',AES:'Auger electron spectroscopy',CL:'Cathodoluminescence: light emitted when the beam hits the sample',FIB:'Focused ion beam',ITO:'Indium tin oxide: a conductive layer on glass',WD:'Working distance: the gap between objective lens and sample',kV:'Kilovolt: the accelerating voltage of the beam',keV:'Kilo-electronvolt: 1 keV = 1000 eV',eV:'Electronvolt: a unit of energy',Z:'Atomic number: the number of protons in an atom',Pt:'Platinum',Al:'Aluminium',Au:'Gold',Pd:'Palladium'};
+const GRX=new RegExp('\\b('+Object.keys(GL).sort((a,b)=>b.length-a.length).join('|')+')\\b','g');
+function gloss(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('abbr,script,style,svg,button,canvas,sup,sub,.ghost,.toast,label,summary,h1,h2'))return 2;GRX.lastIndex=0;return GRX.test(n.data)?1:2}});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  for(const n of ns){const f=document.createDocumentFragment();let last=0;GRX.lastIndex=0;let m;
+    while((m=GRX.exec(n.data))){const k=m[1],o=m.index;if(k==='Z'&&!/^Z ?[=0-9]/.test(n.data.slice(o)))continue;
+      f.append(n.data.slice(last,o));const a=document.createElement('abbr');a.className='g';a.tabIndex=0;a.dataset.g=GL[k];a.textContent=k;f.append(a);last=o+k.length}
+    if(last){f.append(n.data.slice(last));n.replaceWith(f)}}
+}
+gloss($('main'));
+{let gT=0;new MutationObserver(()=>{clearTimeout(gT);gT=setTimeout(()=>gloss($('main')),60)}).observe($('main'),{childList:true,subtree:true})}
 
 route();
 }
